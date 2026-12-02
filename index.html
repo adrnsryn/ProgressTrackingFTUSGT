@@ -716,10 +716,11 @@ const TASKS = [
   desc:'Two parallel workstreams: SGT 1 stages manpower and line readiness for the evening shift, while FTU adjusts transport cycles (pickup / drop windows) to the new shift end. Planned 07–10 Dec.'},
  {id:6,name:'Final Check',owners:[],plan:[U(2026,12,11),U(2026,12,12)],act:null,status:'todo',
   desc:'End-to-end readiness verification across both sites: staffing roster, line trial run, transport dry-run, safety and quality sign-off. Planned 11–12 Dec — includes Saturday.'},
+  {id:7,name:'Management Review',owners:[],plan:[U(2026,12,10),U(2026,12,10)],act:null,status:'todo',ms:true,tbc:true,
+  desc:'Proposed management gate to endorse the joint scheme and cost envelope before Final Check. The source schedule marks this date with “?” — 08 Dec is not yet confirmed.'},
  {id:8,name:'2nd Shift Starter',owners:[],plan:[U(2026,12,14),U(2026,12,14)],act:null,status:'todo',ms:true,
-  desc:'First live 2nd shift goes on the floor with FTU transport support. Target Mon 14 Dec 2026 — the program\u2019s finish line.'},
- {id:7,name:'Management Review',owners:[],plan:[U(2026,12,8),U(2026,12,8)],act:null,status:'todo',ms:true,tbc:true,
-  desc:'Proposed management gate to endorse the joint scheme and cost envelope before Final Check. The source schedule marks this date with “?” — 08 Dec is not yet confirmed.'}
+  desc:'First live 2nd shift goes on the floor with FTU transport support. Target Mon 14 Dec 2026 — the program\u2019s finish line.'}
+ 
 ];
 const LINKS = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[8,7,'tbc']];
 const byId = id=>TASKS.find(t=>t.id===+id);
