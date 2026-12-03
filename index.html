@@ -675,7 +675,7 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
 /* ================= DATA ================= */
 const DAY = 86400000;
 const U = (y,m,d)=>Date.UTC(y,m-1,d);
-const START = U(2026,11,23), DAYS = 28, TODAY = U(2026,12,2);
+const START = U(2026,11,23), DAYS = 28, TODAY = U(2026,12,3);
 const DATES = Array.from({length:DAYS},(_,i)=>START+i*DAY);
 const ix = t=>Math.round((t-START)/DAY);
 const TODAYI = ix(TODAY);                 // 9
