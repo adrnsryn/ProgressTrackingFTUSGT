@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070B16">
-<meta name="description" content="2nd Shift Readiness — FTU × SGT 1 launch gantt with plan vs realization and live completion.">
+<meta name="description" content="2nd Shift Readiness — FTU × SGT 1 launch gantt with plan vs realization and live completion. Snapshot Thu 03 Dec 2026.">
 <title>2nd Shift Readiness · FTU × SGT 1 — Launch Gantt</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C1322'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' transform='rotate(45 16 16)' fill='none' stroke='%23FFB224' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
   --green:#3ADF7C; --green2:#7CE8AC; --red:#FF5468; --slate:#8294B5;
   --disp:'Space Grotesk','Segoe UI',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
-  --dw:32px; --rowH:76px; --labelW:300px;
+  --dw:32px; --rowH:76px; --labelW:300px; --todayX:11;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -100,6 +100,7 @@ button.kpi:hover .kgo{opacity:1;transform:none}
 .mx-prog{background:repeating-linear-gradient(135deg,var(--amber2) 0 3px,var(--amber) 3px 6px);animation:pulse 1.8s infinite}
 .mx-todo{background:#2A3A5C;border-color:#33456B!important}
 .mx-tbc{background:repeating-linear-gradient(135deg,rgba(232,121,249,.8) 0 3px,rgba(232,121,249,.25) 3px 6px)}
+.mx-over{background:repeating-linear-gradient(135deg,rgba(255,84,104,.95) 0 3px,rgba(255,84,104,.35) 3px 6px)}
 .pacebars{display:flex;flex-direction:column;gap:4px;margin-top:7px;width:130px}
 .pacebars span{height:5px;border-radius:3px;background:#22304C;position:relative;overflow:hidden}
 .pacebars i{position:absolute;inset:0 auto 0 0;border-radius:3px;transition:width .5s}
@@ -163,6 +164,9 @@ select option{background:var(--ink2);color:var(--text)}
 .alertchip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;color:#FFB3BC;border:1px solid rgba(255,84,104,.5);background:rgba(255,84,104,.10);padding:6px 11px;border-radius:18px;transition:.15s}
 .alertchip:hover{background:rgba(255,84,104,.2);box-shadow:0 0 16px -4px rgba(255,84,104,.6)}
 .alertchip i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.3s infinite}
+.infochip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;color:var(--cyan);border:1px solid rgba(76,195,255,.45);background:rgba(76,195,255,.08);padding:6px 11px;border-radius:18px;transition:.15s}
+.infochip:hover{background:rgba(76,195,255,.18);box-shadow:0 0 16px -4px rgba(76,195,255,.6)}
+.infochip i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 1.8s infinite}
 .todaychip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;color:var(--amber2);border:1px solid rgba(255,178,36,.4);background:rgba(255,178,36,.06);padding:6px 11px;border-radius:18px}
 .todaychip i{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 1.6s infinite}
 
@@ -190,7 +194,7 @@ select option{background:var(--ink2);color:var(--text)}
 .dcell.is-launch .dnum{color:var(--green2)}
 .dcell.is-hot{background:rgba(76,195,255,.13)}
 .dcell.is-hot .dnum{color:var(--cyan)}
-.today-notch{position:absolute;bottom:-6px;left:calc(10*var(--dw));transform:translateX(-50%);width:0;height:0;border:5px solid transparent;border-top-color:var(--amber);z-index:3;filter:drop-shadow(0 0 4px rgba(255,178,36,.8))}
+.today-notch{position:absolute;bottom:-6px;left:calc(var(--todayX)*var(--dw));transform:translateX(-50%);width:0;height:0;border:5px solid transparent;border-top-color:var(--amber);z-index:3;filter:drop-shadow(0 0 4px rgba(255,178,36,.8))}
 .gantt.scrolled .g-label,.gantt.scrolled .g-head-label{box-shadow:10px 0 18px -10px rgba(0,0,0,.65)}
 
 /* ---- body layers ---- */
@@ -205,7 +209,7 @@ select option{background:var(--ink2);color:var(--text)}
 .lk-tbc{stroke:var(--magenta);stroke-dasharray:4 4;opacity:.55}
 .lk.hl{stroke:var(--amber);opacity:1;stroke-width:2}
 .launch-line{position:absolute;top:0;bottom:0;left:calc(var(--labelW) + 21*var(--dw));border-left:1.5px dashed rgba(58,223,124,.32);z-index:13;pointer-events:none}
-.today-line{position:absolute;top:0;bottom:0;left:calc(var(--labelW) + 10*var(--dw));width:2px;margin-left:-1px;background:linear-gradient(180deg,var(--amber),rgba(255,178,36,.25));box-shadow:0 0 12px rgba(255,178,36,.55);z-index:14;pointer-events:none}
+.today-line{position:absolute;top:0;bottom:0;left:calc(var(--labelW) + var(--todayX)*var(--dw));width:2px;margin-left:-1px;background:linear-gradient(180deg,var(--amber),rgba(255,178,36,.25));box-shadow:0 0 12px rgba(255,178,36,.55);z-index:14;pointer-events:none}
 .today-line.flash{animation:tflash .9s ease}
 @keyframes tflash{0%,100%{box-shadow:0 0 12px rgba(255,178,36,.55)}40%{box-shadow:0 0 30px 4px rgba(255,178,36,.95)}}
 .cur-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(76,195,255,.45);z-index:12;pointer-events:none;display:none}
@@ -243,6 +247,8 @@ select option{background:var(--ink2);color:var(--text)}
 .v-late{color:var(--amber2);background:rgba(255,178,36,.14);border:1px solid rgba(255,178,36,.35)}
 .v-tbc{color:var(--magenta);background:rgba(232,121,249,.12);border:1px solid rgba(232,121,249,.4)}
 .v-launch{color:var(--green2);background:rgba(58,223,124,.1);border:1px solid rgba(58,223,124,.4)}
+.v-over{color:#FFB3BC;background:rgba(255,84,104,.14);border:1px solid rgba(255,84,104,.45)}
+.v-win{color:var(--cyan);background:rgba(76,195,255,.1);border:1px solid rgba(76,195,255,.4)}
 .l-prog{display:flex;align-items:center;gap:8px;padding-left:28px}
 .meter{flex:1;height:4px;border-radius:3px;background:#22304C;overflow:hidden}
 .meter i{display:block;height:100%;border-radius:3px;transition:width .4s}
@@ -372,6 +378,7 @@ footer{margin:26px 0 40px}
 .dc-ok{color:var(--green2);background:rgba(58,223,124,.12)}
 .dc-late{color:var(--amber2);background:rgba(255,178,36,.14)}
 .dc-dim{color:var(--text3);background:rgba(130,148,181,.1)}
+.dc-over{color:#FFB3BC;background:rgba(255,84,104,.14)}
 .compbox{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px}
 .comp-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .comp-big{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--amber2);line-height:1}
@@ -386,6 +393,8 @@ footer{margin:26px 0 40px}
 .callout{border-radius:10px;padding:11px 13px;font-size:11.5px;line-height:1.6;margin-top:14px;border:1px solid}
 .co-tbc{color:#F3C8FB;border-color:rgba(232,121,249,.4);background:rgba(232,121,249,.07)}
 .co-note{color:var(--text2);border-color:var(--line);background:var(--ink2);font-family:var(--mono);font-size:10px}
+.co-danger{color:#FFC2C9;border-color:rgba(255,84,104,.45);background:rgba(255,84,104,.08)}
+.co-win{color:#BFE6FF;border-color:rgba(76,195,255,.4);background:rgba(76,195,255,.07)}
 .seqrow{display:flex;flex-direction:column;gap:8px}
 .seqline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .seqcap{font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;color:var(--text3);width:74px;flex:none}
@@ -507,7 +516,7 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
     <div class="hero-right">
       <div class="countdown">
         <span class="cd-label">TO 2ND SHIFT STARTER · MON 14 DEC</span>
-        <span class="cd-val" id="cdVal">T−12<small>DAYS</small></span>
+        <span class="cd-val" id="cdVal">T−11<small>DAYS</small></span>
         <span class="hazard"></span>
       </div>
       <div class="snapchip"><i class="pulse"></i>SNAPSHOT · THU 03 DEC 2026</div>
@@ -526,14 +535,14 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
       <div>
         <div class="klabel">PROGRAM COMPLETION</div>
         <div class="kbig" style="font-size:15px;color:var(--text)">Duration-weighted</div>
-        <div class="ksub" id="ringDays">8.0 / 22 plan-days realized</div>
+        <div class="ksub" id="ringDays">9.0 / 22 plan-days realized</div>
       </div>
     </div>
     <div class="kpi" style="cursor:default">
       <div style="flex:1">
         <div class="klabel">WORKSTREAM STATUS · CLICK TO FILTER</div>
         <div class="mixbar" id="mixBar"></div>
-        <div class="ksub" id="mixText">1 done · 1 active · 6 queued (1 TBC)</div>
+        <div class="ksub" id="mixText">1 done · 1 active · 6 queued (1 overdue · 1 TBC)</div>
       </div>
     </div>
     <button class="kpi" type="button" data-open="2" title="Open Cost Assessment detail">
@@ -550,10 +559,10 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
         <div class="klabel">WORK VS CALENDAR</div>
         <div class="kbig" id="paceVal" style="color:var(--amber2)">−4 pts</div>
         <div class="pacebars">
-          <span class="pb-cal"><i id="paceCalBar" style="width:40%"></i></span>
-          <span class="pb-work"><i id="paceWorkBar" style="width:36%"></i></span>
+          <span class="pb-cal"><i id="paceCalBar" style="width:45%"></i></span>
+          <span class="pb-work"><i id="paceWorkBar" style="width:41%"></i></span>
         </div>
-        <div class="pacekey"><b>■ CALENDAR 40%</b><em>■ WORK <span id="paceWorkPct">36%</span></em></div>
+        <div class="pacekey"><b>■ CALENDAR 45%</b><em>■ WORK <span id="paceWorkPct">41%</span></em></div>
       </div>
     </button>
   </section>
@@ -610,8 +619,9 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
         <div class="card-sub">8 WORKSTREAMS · PLAN ▸ REALIZATION · 28-DAY BOARD · 23 NOV — 20 DEC</div>
       </div>
       <div class="head-chips">
-        <button class="alertchip" type="button" data-open="3"><i></i>FIN REVIEW DUE TODAY · NOT STARTED</button>
-        <span class="todaychip"><i></i>TODAY · WED 03 DEC</span>
+        <button class="alertchip" type="button" data-open="3"><i></i>FIN REVIEW OVERDUE · CLOSED 02 DEC</button>
+        <button class="infochip" type="button" data-open="4"><i></i>JOINT SCHEME OPEN TODAY</button>
+        <span class="todaychip"><i></i>TODAY · THU 03 DEC</span>
       </div>
     </div>
     <div class="gantt" id="gantt" data-mode="both">
@@ -634,12 +644,12 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
     </div>
     <div class="notes">
       <b>†</b> Source lists Requirement Gathering realization start as 25/11/2025 — treated as 25/11/2026 (evident typo) and shown normalized.<br>
-      Completion for the open task = time-elapsed vs planned duration (auto 50%) — open the task to override. Links reflect the launch sequence; Management Review (08 Dec) is unconfirmed in the source.
+      Completion for the open task = time-elapsed vs planned duration (auto <span id="noteAuto">75%</span>) — open the task to override. Links reflect the launch sequence; Management Review (08 Dec) is unconfirmed in the source.
     </div>
   </section>
 
   <section class="briefing" id="briefing" aria-label="Shift briefing">
-    <div class="sec-head"><h2>Shift Briefing</h2><span>DERIVED FROM THE BOARD · AS OF WED 02 DEC 2026</span></div>
+    <div class="sec-head"><h2>Shift Briefing</h2><span>DERIVED FROM THE BOARD · AS OF THU 03 DEC 2026</span></div>
     <div class="bgrid" id="bgrid"></div>
   </section>
 
@@ -678,7 +688,8 @@ const U = (y,m,d)=>Date.UTC(y,m-1,d);
 const START = U(2026,11,23), DAYS = 28, TODAY = U(2026,12,3);
 const DATES = Array.from({length:DAYS},(_,i)=>START+i*DAY);
 const ix = t=>Math.round((t-START)/DAY);
-const TODAYI = ix(TODAY);                 // 9
+const TODAYI = ix(TODAY);                 // 10 · Thu 03 Dec 2026
+const TODAYX = TODAYI + 1;                // 11 · end-of-day boundary
 const WKIDX = DATES.map((t,i)=>[0,6].includes(new Date(t).getUTCDay())?i:-1).filter(i=>i>=0);
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOWL = ['S','M','T','W','T','F','S'];
@@ -727,9 +738,9 @@ const byId = id=>TASKS.find(t=>t.id===+id);
 const dur = t=>ix(t.plan[1])-ix(t.plan[0])+1;
 const TOTW = TASKS.reduce((s,t)=>s+dur(t),0);                 // 22
 const PROGSPAN = ix(U(2026,12,14))-ix(U(2026,11,25))+1;       // 20
-const CALEL = ix(TODAY)-ix(U(2026,11,25))+1;                  // 8
-const CALPCT = Math.round(CALEL/PROGSPAN*100);                // 40
-const CDAYS = ix(U(2026,12,14))-ix(TODAY);                    // 12
+const CALEL = ix(TODAY)-ix(U(2026,11,25))+1;                  // 9
+const CALPCT = Math.round(CALEL/PROGSPAN*100);                // 45
+const CDAYS = ix(U(2026,12,14))-ix(TODAY);                    // 11
 const FCEND = byId(2).act[0]+dur(byId(2))*DAY-DAY;            // 04 Dec
 const STLABEL = {done:'DONE',prog:'IN PROGRESS',todo:'NOT YET STARTED'};
 const LSKEY = 'shift-gantt-v1';
@@ -753,6 +764,8 @@ function prog(t){
   const el = ix(TODAY)-ix(t.act[0])+1;
   return clamp(el/dur(t),0,1);
 }
+const autoProg = t=>clamp((ix(TODAY)-ix(t.act[0])+1)/dur(t),0,1);
+const autoPct = t=>Math.round(autoProg(t)*100);
 const overall = ()=>TASKS.reduce((s,t)=>s+dur(t)*prog(t),0)/TOTW;
 const startDelta = t=>t.act?ix(t.act[0])-ix(t.plan[0]):null;
 const finishDelta = t=>{
@@ -760,6 +773,8 @@ const finishDelta = t=>{
   if(t.status==='prog') return ix(FCEND)-ix(t.plan[1]);
   return null;
 };
+const overdueDays = t=>(t.status==='todo'&&!t.ms&&t.plan[1]<TODAY)?ix(TODAY)-ix(t.plan[1]):0;
+const inWindow = t=>(t.status==='todo'&&!t.ms&&t.plan[0]<=TODAY&&t.plan[1]>=TODAY);
 function persist(){ try{ localStorage.setItem(LSKEY,JSON.stringify({o:overrides})); }catch(e){} }
 
 /* ================= GEOMETRY / RENDER ================= */
@@ -770,6 +785,7 @@ function setVars(){
   gantt.style.setProperty('--dw',state.dw+'px');
   gantt.style.setProperty('--rowH',state.rowH+'px');
   gantt.style.setProperty('--labelW',state.labelW+'px');
+  gantt.style.setProperty('--todayX',TODAYX);
   gantt.dataset.mode=state.barsMode;
   gantt.classList.toggle('no-wk',!state.weekends);
   gantt.classList.toggle('no-today',!state.today);
@@ -805,7 +821,11 @@ function labelHTML(t){
   const owners=t.owners.map(o=>`<span class="own ${o.startsWith('FTU')?'own-ftu':'own-sgt'}">${esc(o)}</span>`).join('');
   const dchip=t.status==='done'?'<span class="vchip v-ok">on plan</span>'
     :t.status==='prog'?`<span class="vchip v-late">+${startDelta(t)}d</span>`:'';
-  const extra=(t.tbc?'<span class="vchip v-tbc">TBC ?</span>':'')+(t.id===7?'<span class="vchip v-launch">◆ LAUNCH</span>':'');
+  const od=overdueDays(t);
+  const extra=(od?`<span class="vchip v-over">OVERDUE ${od}d</span>`:'')
+    +(inWindow(t)?'<span class="vchip v-win">IN WINDOW</span>':'')
+    +(t.tbc?'<span class="vchip v-tbc">TBC ?</span>':'')
+    +(t.id===7?'<span class="vchip v-launch">◆ LAUNCH</span>':'');
   const name=esc(t.name)+(t.note?'<sup class="dag">†</sup>':'')+(t.sub?`<span class="l-sub">${esc(t.sub)}</span>`:'');
   return `<div class="g-label">
     <div class="l-top"><span class="idx idx-${t.status}">${String(t.id).padStart(2,'0')}</span><span class="l-name">${name}</span></div>
@@ -866,7 +886,7 @@ function renderRows(kind){
     '<span class="launch-line" aria-hidden="true"></span><span class="today-line" id="todayLine" aria-hidden="true"></span><span class="cur-line" id="curLine" aria-hidden="true"></span>';
   drawLinks();
   updateCompletionUI();
-  $('#showCount').textContent=`SHOWING ${state.visible.length} / 8 · SNAPSHOT THU 03 DEC 2026`;
+  $('#showCount').textContent=`SHOWING ${state.visible.length} / 8 · SNAPSHOT ${fmtFull(TODAY).toUpperCase()}`;
   if(kind==='flip'&&!RM){
     gBody.querySelectorAll('.g-row').forEach(r=>{
       const old=prevTops.get(r.dataset.id), now=r.offsetTop;
@@ -963,7 +983,7 @@ function fit(){
   syncZoomUI(); drawLinks();
 }
 function jumpToday(smooth){
-  const target=clamp((TODAYI+1)*state.dw-(gantt.clientWidth-state.labelW)/2,0,gantt.scrollWidth);
+  const target=clamp(TODAYX*state.dw-(gantt.clientWidth-state.labelW)/2,0,gantt.scrollWidth);
   gantt.scrollTo({left:target,behavior:(smooth&&!RM)?'smooth':'auto'});
   const tl=$('#todayLine');
   if(tl){ tl.classList.remove('flash'); void tl.offsetWidth; tl.classList.add('flash'); }
@@ -1007,10 +1027,12 @@ function tipHTML(id,lane){
   if(t.act) rows+=`<div class="tt-row"><span>REALIZED</span><b>${t.ongoing?fmtD(t.act[0])+' → today (open)':rng(t.act[0],t.act[1])}</b></div>`;
   else rows+=`<div class="tt-row"><span>REALIZED</span><b>—</b></div>`;
   rows+=`<div class="tt-row"><span>COMPLETION</span><b>${pct}%</b></div>`;
-  const sd=startDelta(t), fd=finishDelta(t);
+  const sd=startDelta(t), fd=finishDelta(t), od=overdueDays(t);
   if(sd!==null) rows+=`<div class="tt-row"><span>Δ START</span><b class="${sd>0?'late':'ok'}">${sd>0?'+'+sd+'d late':'on plan'}</b></div>`;
   if(lane==='fc'||(t.status==='prog'&&lane==='act')) rows+=`<div class="tt-row"><span>FORECAST CLOSE</span><b class="late">${fmtDW(FCEND)} (+${fd}d)</b></div>`;
-  if(lane==='todo') rows+=`<div class="tt-row"><span>WINDOW</span><b>planned ${rng(t.plan[0],t.plan[1])}</b></div>`;
+  if(od) rows+=`<div class="tt-row"><span>WINDOW</span><b class="late">closed ${fmtD(t.plan[1])} · ${od}d overdue</b></div>`;
+  else if(inWindow(t)) rows+=`<div class="tt-row"><span>WINDOW</span><b class="ok">open today · ${rng(t.plan[0],t.plan[1])}</b></div>`;
+  else if(lane==='todo') rows+=`<div class="tt-row"><span>WINDOW</span><b>planned ${rng(t.plan[0],t.plan[1])}</b></div>`;
   if(t.tbc) rows+=`<div class="tt-row"><span>DATE</span><b class="mag">unconfirmed (?)</b></div>`;
   if(t.note) rows+=`<div class="tt-row"><span>† SOURCE</span><b>start 25/11/2025 → normalized</b></div>`;
   return `<div class="tt-title">${esc(t.name)}${t.sub?' · '+esc(t.sub):''}</div><span class="tt-badge ${bc}">${bl}</span>${rows}`;
@@ -1080,7 +1102,7 @@ function miniSVG(t){
       out+=`<rect x="${(p0*s+1).toFixed(1)}" y="32" width="${((p1-p0+1)*s-2).toFixed(1)}" height="13" rx="3" fill="rgba(130,148,181,.05)" stroke="rgba(130,148,181,.4)" stroke-width="1.3" stroke-dasharray="4 3"/>`;
     }
   }
-  out+=`<line x1="${((TODAYI+1)*s).toFixed(1)}" y1="6" x2="${((TODAYI+1)*s).toFixed(1)}" y2="52" stroke="#FFB224" stroke-width="1.6"/>`;
+  out+=`<line x1="${(TODAYX*s).toFixed(1)}" y1="6" x2="${(TODAYX*s).toFixed(1)}" y2="52" stroke="#FFB224" stroke-width="1.6"/>`;
   [[2,'25 Nov'],[8,'01 Dec'],[14,'07 Dec'],[21,'14 Dec'],[27,'20 Dec']].forEach(([i,l])=>{
     out+=`<text x="${((i+.5)*s).toFixed(1)}" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#6B7C9C">${l}</text>`;
   });
@@ -1095,7 +1117,7 @@ function drawerHTML(t){
   const p=prog(t),pct=Math.round(p*100);
   const stc={done:'st-done',prog:'st-prog',todo:'st-todo'}[t.status];
   const owners=t.owners.length?t.owners.map(o=>`<span class="own ${o.startsWith('FTU')?'own-ftu':'own-sgt'}">${esc(o)}</span>`).join(''):'<span class="seqnone">Owner not specified in source schedule</span>';
-  const sd=startDelta(t), fd=finishDelta(t);
+  const sd=startDelta(t), fd=finishDelta(t), od=overdueDays(t), iw=inWindow(t);
   const el=t.act?(t.ongoing?ix(TODAY)-ix(t.act[0])+1:ix(t.act[1])-ix(t.act[0])+1):0;
   const up=LINKS.filter(l=>l[1]===t.id).map(l=>byId(l[0]));
   const dn=LINKS.filter(l=>l[0]===t.id).map(l=>byId(l[1]));
@@ -1106,10 +1128,10 @@ function drawerHTML(t){
     comp=`<div class="compbox">
       <div class="comp-top"><span class="comp-big" id="dwBigPct">${pct}%</span>
         <span style="display:flex;gap:8px;align-items:center"><span class="comp-auto" id="dwAutoTag">${isOverride?'MANUAL OVERRIDE':'AUTO · TIME-ELAPSED'}</span>
-        <button id="btnAuto" type="button" class="${isOverride?'':'hide'}">↺ auto 50%</button></span></div>
+        <button id="btnAuto" type="button" class="${isOverride?'':'hide'}">↺ auto ${autoPct(t)}%</button></span></div>
       <div class="comp-meter"><i id="dwMeter" class="m-prog" style="width:${pct}%"></i></div>
       <input type="range" id="progSlider" min="0" max="100" step="5" value="${pct}" style="--p:${pct}%" aria-label="Override completion percentage">
-      <div class="comp-note">AUTO = elapsed ${el}d of ${dur(t)}d planned scope. Drag to record real progress — the bar, forecast fill, meters and program ring update live and persist in this browser.</div>
+      <div class="comp-note">AUTO = elapsed ${el}d of ${dur(t)}d planned scope (${autoPct(t)}%). Drag to record real progress — the bar, forecast fill, meters and program ring update live and persist in this browser.</div>
     </div>`;
   }else{
     comp=`<div class="compbox">
@@ -1118,12 +1140,17 @@ function drawerHTML(t){
       <div class="comp-note">${t.status==='done'?'Closed and fully realized — locked at 100%.':'Realization has not begun — locked at 0% until work starts.'}</div>
     </div>`;
   }
+  const windowCallout = od
+    ? `<div class="callout co-danger"><b>Window closed ${fmtD(t.plan[1])} — ${od} day overdue and not started.</b> Re-baseline this review before Joint Operation Scheme closes 04 Dec, or compress it into a same-day sign-off.</div>`
+    : iw ? `<div class="callout co-win"><b>Window open today (${rng(t.plan[0],t.plan[1])}).</b> Upstream Financial Review is overdue and Cost Assessment is still open — confirm inputs before the scheme is drafted.</div>` : '';
   return `
     <div class="dw-statusrow"><span class="stpill ${stc}">${STLABEL[t.status]}</span>
+      ${od?`<span class="vchip v-over">OVERDUE ${od}d</span>`:''}${iw?'<span class="vchip v-win">IN WINDOW</span>':''}
       ${t.tbc?'<span class="vchip v-tbc">DATE TBC ?</span>':''}${t.id===7?'<span class="vchip v-launch">◆ LAUNCH MILESTONE</span>':''}${t.ongoing?'<span class="vchip v-late">OPEN → TODAY</span>':''}</div>
     <h3 class="dw-title">${esc(t.name)}${t.sub?'<span class="l-sub" style="font-size:14px;margin-top:3px">'+esc(t.sub)+'</span>':''}${t.note?'<sup class="dag" style="font-size:12px">†</sup>':''}</h3>
     <div class="dw-owners">${owners}</div>
     <p class="dw-desc">${esc(t.desc)}</p>
+    ${windowCallout}
     <div class="dw-sec"><div class="dw-sec-t">WINDOW · 23 NOV — 20 DEC</div>${miniSVG(t)}</div>
     <div class="dw-sec"><div class="dw-sec-t">SCHEDULE FACTS</div>
       <div class="facts">
@@ -1134,7 +1161,7 @@ function drawerHTML(t){
         <div class="fact"><div class="fl">PLAN DURATION</div><div class="fv">${dur(t)} day${dur(t)>1?'s':''}${t.ms?' · milestone':''}</div></div>
         <div class="fact"><div class="fl">ELAPSED</div><div class="fv ${t.act?'':'dim'}">${t.act?el+'d'+(t.ongoing?' and counting':''):'—'}</div></div>
         <div class="fact"><div class="fl">Δ START VS PLAN</div><div class="fv">${dChip(sd,'late')}</div></div>
-        <div class="fact"><div class="fl">${t.status==='prog'?'Δ FORECAST FINISH':'Δ FINISH VS PLAN'}</div><div class="fv">${dChip(fd,'late')}</div></div>
+        <div class="fact"><div class="fl">${t.status==='prog'?'Δ FORECAST FINISH':'Δ FINISH VS PLAN'}</div><div class="fv">${od?`<span class="dchip dc-over">+${od}d overdue</span>`:dChip(fd,'late')}</div></div>
       </div>
     </div>
     <div class="dw-sec"><div class="dw-sec-t">COMPLETION</div>${comp}</div>
@@ -1187,11 +1214,12 @@ function navDrawer(dir){
 /* ================= BRIEFING / KPI STATIC ================= */
 function buildBriefing(){
   const p2=Math.round(prog(byId(2))*100);
+  const od3=overdueDays(byId(3));
   const cards=[
-    {cls:'bc-danger',ic:'i-alert',tag:'AT RISK · DUE TODAY',open:3,title:'Financial Review closes today',
-     body:`Benefit &amp; Cost review was planned <b>01–02 Dec</b> but hasn\u2019t started, and its input — Cost Assessment — is still open. Re-baseline the window or compress the review.`},
+    {cls:'bc-danger',ic:'i-alert',tag:`OVERDUE · +${od3} DAY`,open:3,title:'Financial Review is overdue',
+     body:`Planned <b>01–02 Dec</b>, never started — the window closed yesterday. Its input (Cost Assessment) is still open, and <b>Joint Operation Scheme (03–04 Dec)</b> opens today on top of it. Re-baseline or compress the review.`},
     {cls:'bc-warn',ic:'i-alert',tag:'SLIPPED · +4 DAYS',open:2,title:'Cost Assessment running late',
-     body:`Opened <b>01 Dec</b> vs 27 Nov plan. At the time-elapsed pace (<b><span id="ins2p">${p2}%</span></b>), forecast close is <b>${fmtDW(FCEND)}</b> — overlapping the Joint Operation Scheme window.`},
+     body:`Opened <b>01 Dec</b> vs 27 Nov plan. At the time-elapsed pace (<b><span id="ins2p">${p2}%</span></b>), forecast close is <b>${fmtDW(FCEND)}</b> — still overlapping the Joint Operation Scheme window.`},
     {cls:'bc-tbc',ic:'i-info',tag:'UNCONFIRMED GATE',open:8,title:'Management Review is TBC',
      body:`The <b>08 Dec</b> gate is marked “?” in the source. Confirm the date this week so it lands before Final Check (<b>11 Dec</b>).`},
     {cls:'bc-ok',ic:'i-check',tag:'CLOSED ON PLAN',open:1,title:'Requirements signed off',
@@ -1211,11 +1239,19 @@ function buildBriefing(){
 }
 function buildMix(){
   $('#mixBar').innerHTML=TASKS.map(t=>{
-    const cls=t.tbc?'mx-tbc':t.status==='done'?'mx-done':t.status==='prog'?'mx-prog':'mx-todo';
-    return `<button type="button" class="${cls}" data-setfilter="${t.status}" title="${esc(t.name)} — ${STLABEL[t.status]}" aria-label="Filter ${STLABEL[t.status]}: ${esc(t.name)}"></button>`;
+    const od=overdueDays(t);
+    const cls=od?'mx-over':t.tbc?'mx-tbc':t.status==='done'?'mx-done':t.status==='prog'?'mx-prog':'mx-todo';
+    return `<button type="button" class="${cls}" data-setfilter="${t.status}" title="${esc(t.name)} — ${STLABEL[t.status]}${od?' · '+od+'d overdue':''}" aria-label="Filter ${STLABEL[t.status]}: ${esc(t.name)}"></button>`;
   }).join('');
+  const nDone=TASKS.filter(t=>t.status==='done').length;
+  const nProg=TASKS.filter(t=>t.status==='prog').length;
+  const nTodo=TASKS.filter(t=>t.status==='todo').length;
+  const nOver=TASKS.filter(t=>overdueDays(t)>0).length;
+  const nTbc=TASKS.filter(t=>t.tbc).length;
+  $('#mixText').textContent=`${nDone} done · ${nProg} active · ${nTodo} queued (${nOver} overdue · ${nTbc} TBC)`;
   $('#cdVal').innerHTML=`T−${CDAYS}<small>DAYS</small>`;
   $('#paceCalBar').style.width=CALPCT+'%';
+  document.querySelector('.pacekey b').textContent=`■ CALENDAR ${CALPCT}%`;
 }
 
 /* ================= EXPORTS ================= */
@@ -1261,12 +1297,11 @@ function exportSVG(){
   s+=`<text x="${PAD}" y="${PAD+44}" font-family="${M}" font-size="10.5" fill="#9FB0CE">Plan vs realization · snapshot ${fmtFull(TODAY)} · program completion ${op}% · T−${CDAYS} days to starter</text>`;
   s+=`<text x="${W-PAD}" y="${PAD+24}" text-anchor="end" font-family="${M}" font-size="15" font-weight="600" fill="#FFC95C">T−${CDAYS} → 14 DEC</text>`;
   s+=`<rect x="${PAD}" y="${TITLE-14}" width="${W-PAD*2}" height="4" fill="#FFB224" opacity="0.35"/>`;
-  // header
   s+=`<rect x="${PAD}" y="${TITLE}" width="${W-PAD*2}" height="${HEAD}" fill="#111B2E"/>`;
   s+=`<text x="${PAD+12}" y="${TITLE+26}" font-family="${M}" font-size="10" font-weight="600" letter-spacing="2" fill="#9FB0CE">WORKSTREAM</text>`;
   s+=`<text x="${PAD+12}" y="${TITLE+42}" font-family="${M}" font-size="8.5" fill="#6B7C9C">owners · duration · completion</text>`;
   s+=`<text x="${cx+8}" y="${TITLE+14}" font-family="${M}" font-size="9" letter-spacing="1.5" fill="#6B7C9C">23 NOV — 20 DEC 2026 · 28-DAY WINDOW</text>`;
-  const tx=cx+(TODAYI+1)*dw;
+  const tx=cx+TODAYX*dw;
   if(state.today){
     s+=`<rect x="${tx-64}" y="${TITLE+3}" width="60" height="14" rx="7" fill="#FFB224"/><text x="${tx-34}" y="${TITLE+13}" text-anchor="middle" font-family="${M}" font-size="8.5" font-weight="600" fill="#201200">TODAY</text>`;
   }
@@ -1278,13 +1313,11 @@ function exportSVG(){
     s+=`<text x="${x+dw/2}" y="${TITLE+34}" text-anchor="middle" font-family="${M}" font-size="7.5" fill="#6B7C9C">${DOWL[dow]}</text>`;
     s+=`<text x="${x+dw/2}" y="${TITLE+50}" text-anchor="middle" font-family="${M}" font-size="11.5" font-weight="600" fill="${i===TODAYI&&state.today?'#FFC95C':'#9FB0CE'}">${String(dNum(t)).padStart(2,'0')}</text>`;
   });
-  // weekend + grid body
   if(state.weekends) WKIDX.forEach(i=>{ s+=`<rect x="${cx+i*dw}" y="${rowsTop}" width="${dw}" height="${n*RH}" fill="rgba(148,163,184,0.05)"/>`; });
   for(let i=0;i<=DAYS;i++){
     const strong=[0,7,14,21,28].includes(i);
     s+=`<line x1="${cx+i*dw}" y1="${rowsTop}" x2="${cx+i*dw}" y2="${rowsBot}" stroke="${i===8?'rgba(76,195,255,0.25)':strong?'rgba(148,163,184,0.16)':'rgba(148,163,184,0.06)'}" stroke-width="1"/>`;
   }
-  // links (under bars)
   if(state.links&&state.barsMode!=='actual'){
     const pos=new Map(list.map((t,i)=>[t.id,i]));
     for(const [a,b,kind] of LINKS){
@@ -1297,14 +1330,14 @@ function exportSVG(){
       s+=`<path d="${linkD(x1,yA,x2,yB)}" fill="none" stroke="${kind==='tbc'?'#E879F9':'#7A8CB4'}" stroke-width="1.4" opacity="0.55" ${kind==='tbc'?'stroke-dasharray="4 4"':''} marker-end="url(#${kind==='tbc'?'xam':'xa'})"/>`;
     }
   }
-  // rows
   list.forEach((t,i)=>{
     const y=rowsTop+i*RH, p=prog(t), pct=Math.round(p*100);
     s+=`<line x1="${PAD}" y1="${y+RH}" x2="${W-PAD}" y2="${y+RH}" stroke="rgba(34,48,76,0.9)" stroke-width="1"/>`;
     s+=`<text x="${PAD+4}" y="${y+24}" font-family="${M}" font-size="9.5" font-weight="600" fill="#6B7C9C">${String(t.id).padStart(2,'0')}</text>`;
     const lines=wrapName(t.name+(t.sub?' · '+t.sub:''),42);
     lines.forEach((ln,k)=>{ s+=`<text x="${PAD+28}" y="${y+22+k*15}" font-size="11.5" font-weight="600" fill="#E9EEFB">${esc(ln)}${k===0&&t.note?' †':''}</text>`; });
-    s+=`<text x="${PAD+28}" y="${y+52}" font-family="${M}" font-size="8.5" fill="#9FB0CE">${esc(t.owners.join(' · ')||'owner n/s')} · ${dur(t)}d${t.status==='prog'?' · +'+startDelta(t)+'d':''}${t.tbc?' · TBC?':''}</text>`;
+    const od=overdueDays(t);
+    s+=`<text x="${PAD+28}" y="${y+52}" font-family="${M}" font-size="8.5" fill="#9FB0CE">${esc(t.owners.join(' · ')||'owner n/s')} · ${dur(t)}d${t.status==='prog'?' · +'+startDelta(t)+'d':''}${od?' · OVERDUE '+od+'d':''}${inWindow(t)?' · IN WINDOW':''}${t.tbc?' · TBC?':''}</text>`;
     const stCol=t.status==='done'?'#3ADF7C':t.status==='prog'?'#FFB224':'#33456B';
     s+=`<rect x="${PAD+28}" y="${y+58}" width="150" height="4" rx="2" fill="#22304C"/><rect x="${PAD+28}" y="${y+58}" width="${(150*p).toFixed(1)}" height="4" rx="2" fill="${stCol}"/>`;
     s+=`<text x="${PAD+186}" y="${y+63}" font-family="${M}" font-size="9.5" font-weight="600" fill="#9FB0CE">${pct}%</text>`;
@@ -1330,17 +1363,15 @@ function exportSVG(){
           s+=`<text x="${cx+a0*dw+w+8}" y="${y+50}" font-family="${M}" font-size="11" font-weight="600" fill="#FFC95C">»</text>`;
           s+=`<text x="${cx+(a0+track)*dw+7}" y="${y+50}" font-family="${M}" font-size="9.5" font-weight="600" fill="#FFC95C">${pct}%${fc?' · fc '+fmtD(FCEND):''}</text>`;
         }else{
-          s+=`<rect x="${cx+p0*dw+2}" y="${y+36}" width="${(p1-p0+1)*dw-4}" height="20" rx="4" fill="rgba(130,148,181,0.05)" stroke="rgba(130,148,181,0.4)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-          s+=`<text x="${cx+(p1+1)*dw+7}" y="${y+50}" font-family="${M}" font-size="9.5" font-weight="600" fill="#6B7C9C">0%</text>`;
+          s+=`<rect x="${cx+p0*dw+2}" y="${y+36}" width="${(p1-p0+1)*dw-4}" height="20" rx="4" fill="${od?'rgba(255,84,104,0.06)':'rgba(130,148,181,0.05)'}" stroke="${od?'rgba(255,84,104,0.5)':'rgba(130,148,181,0.4)'}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+          s+=`<text x="${cx+(p1+1)*dw+7}" y="${y+50}" font-family="${M}" font-size="9.5" font-weight="600" fill="${od?'#FFB3BC':'#6B7C9C'}">0%${od?' · +'+od+'d':''}</text>`;
         }
       }
     }
   });
-  // launch + today overlays
   s+=`<line x1="${cx+21*dw}" y1="${rowsTop}" x2="${cx+21*dw}" y2="${rowsBot}" stroke="rgba(58,223,124,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   if(state.today) s+=`<line x1="${tx}" y1="${TITLE+20}" x2="${tx}" y2="${rowsBot}" stroke="#FFB224" stroke-width="2" opacity="0.9"/>`;
   s+=`<line x1="${cx}" y1="${TITLE}" x2="${cx}" y2="${rowsBot}" stroke="#22304C" stroke-width="1"/>`;
-  // legend
   const ly=rowsBot+26; let lx=PAD;
   const items=[
     ['plan','PLAN'],['done','DONE'],['prog','IN PROGRESS'],['todo','NOT STARTED'],['fc','FORECAST'],
@@ -1349,7 +1380,7 @@ function exportSVG(){
   items.forEach(([k,label])=>{
     const tw=label.length*6.4+40;
     if(lx+tw>W-PAD){ lx=PAD; }
-    const yy=ly+(lx===PAD&&items.indexOf(items.find(it=>it[1]===label))>4?0:0);
+    const yy=ly;
     if(k==='plan') s+=`<rect x="${lx}" y="${yy}" width="22" height="9" rx="2" fill="url(#xp)" stroke="rgba(76,195,255,0.55)"/>`;
     else if(k==='done') s+=`<rect x="${lx}" y="${yy}" width="22" height="9" rx="2" fill="url(#xd)"/>`;
     else if(k==='prog') s+=`<rect x="${lx}" y="${yy}" width="22" height="9" rx="2" fill="url(#xs)"/>`;
@@ -1362,26 +1393,26 @@ function exportSVG(){
     s+=`<text x="${lx+28}" y="${yy+8}" font-family="${M}" font-size="9" fill="#9FB0CE">${label}</text>`;
     lx+=tw;
   });
-  s+=`<text x="${PAD}" y="${ly+34}" font-family="${M}" font-size="8.5" fill="#6B7C9C">† Source realization start 25/11/2025 normalized to 25/11/2026 · open-task completion = time-elapsed vs plan${typeof overrides[2]==='number'?' (manual override '+overrides[2]+'%)':''} · links = launch sequence</text>`;
+  s+=`<text x="${PAD}" y="${ly+34}" font-family="${M}" font-size="8.5" fill="#6B7C9C">† Source realization start 25/11/2025 normalized to 25/11/2026 · open-task completion = time-elapsed vs plan${typeof overrides[2]==='number'?' (manual override '+overrides[2]+'%)':' (auto '+autoPct(byId(2))+'%)'} · links = launch sequence</text>`;
   s+=`<text x="${PAD}" y="${ly+50}" font-family="${M}" font-size="8.5" fill="#6B7C9C">Exported ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC · view: ${state.barsMode} lanes · sort ${state.sort} · filter ${state.filter} · ${n}/8 tasks</text>`;
   s+='</svg>';
-  download('2nd-shift-readiness_2026-12-02.svg','image/svg+xml;charset=utf-8',s);
+  download(`2nd-shift-readiness_${iso(TODAY)}.svg`,'image/svg+xml;charset=utf-8',s);
   toast(`SVG exported — current view (${n} task${n!==1?'s':''})`,'i-down');
 }
 function exportCSV(){
-  const head=['id','task','sub_task','owners','plan_start','plan_finish','plan_days','realization_start','realization_finish','ongoing','status','tbc','completion_pct','completion_source','start_variance_days','finish_variance_days','forecast_finish','notes'];
+  const head=['id','task','sub_task','owners','plan_start','plan_finish','plan_days','realization_start','realization_finish','ongoing','status','tbc','overdue_days','in_window_today','completion_pct','completion_source','start_variance_days','finish_variance_days','forecast_finish','notes'];
   const q=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
   const rows=TASKS.map(t=>{
     const p=Math.round(prog(t)*100);
     return [t.id,t.name,t.sub||'',t.owners.join('; '),iso(t.plan[0]),iso(t.plan[1]),dur(t),
       t.act?iso(t.act[0]):'',t.act?(t.ongoing?iso(TODAY):iso(t.act[1])):'',t.ongoing?'yes':'no',
-      STLABEL[t.status],t.tbc?'yes':'no',p,
+      STLABEL[t.status],t.tbc?'yes':'no',overdueDays(t),inWindow(t)?'yes':'no',p,
       t.status==='prog'?(typeof overrides[2]==='number'?'manual override':'auto time-elapsed'):'status',
       startDelta(t)??'',finishDelta(t)??'',t.status==='prog'?iso(FCEND):'',
       t.note?'source realization start 25/11/2025 normalized to 25/11/2026':''
     ].map(q).join(',');
   });
-  download('2nd-shift-readiness_2026-12-02.csv','text/csv;charset=utf-8','\uFEFF'+head.join(',')+'\r\n'+rows.join('\r\n'));
+  download(`2nd-shift-readiness_${iso(TODAY)}.csv`,'text/csv;charset=utf-8','\uFEFF'+head.join(',')+'\r\n'+rows.join('\r\n'));
   toast('CSV exported — all 8 records','i-down');
 }
 
@@ -1414,7 +1445,7 @@ function bind(){
     if(e.target.closest('#btnPace')){ $('#briefing').scrollIntoView({behavior:RM?'auto':'smooth'}); return; }
     if(e.target.closest('#btnAuto')){
       delete overrides[2]; persist(); updateCompletionUI();
-      toast('Completion back to auto — 50% time-elapsed','i-reset'); return;
+      toast(`Completion back to auto — ${autoPct(byId(2))}% time-elapsed`,'i-reset'); return;
     }
     const seg=e.target.closest('#segMode button');
     if(seg){ setMode(seg.dataset.mode); return; }
@@ -1461,7 +1492,6 @@ function bind(){
       }
     }
   });
-  // chart hover: tooltip + crosshair + link highlight
   let hoverRow=null;
   gantt.addEventListener('mouseover',e=>{
     const row=e.target.closest('.g-row');
@@ -1509,6 +1539,7 @@ function bind(){
   fit();
   renderRows('none');
   syncZoomUI();
+  $('#noteAuto').textContent=autoPct(byId(2))+'%';
   if(!RM) document.body.classList.add('boot');
   requestAnimationFrame(()=>{ tweenRing(); });
   if(gantt.scrollWidth>gantt.clientWidth+4) jumpToday(false);
