@@ -510,7 +510,7 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
         <span class="cd-val" id="cdVal">T−12<small>DAYS</small></span>
         <span class="hazard"></span>
       </div>
-      <div class="snapchip"><i class="pulse"></i>SNAPSHOT · WED 02 DEC 2026</div>
+      <div class="snapchip"><i class="pulse"></i>SNAPSHOT · THU 03 DEC 2026</div>
     </div>
   </header>
 
@@ -599,7 +599,7 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
       <label class="sw"><input type="checkbox" id="swLinks" checked><span class="track"></span><span class="txt">LINKS</span></label>
       <label class="sw"><input type="checkbox" id="swForecast" checked><span class="track"></span><span class="txt">FORECAST</span></label>
       <label class="sw"><input type="checkbox" id="swCompact"><span class="track"></span><span class="txt">COMPACT</span></label>
-      <span class="tb-meta" id="showCount">SHOWING 8 / 8 · SNAPSHOT WED 03 DEC 2026</span>
+      <span class="tb-meta" id="showCount">SHOWING 8 / 8 · SNAPSHOT THU 03 DEC 2026</span>
     </div>
   </div>
 
@@ -646,7 +646,7 @@ noscript .ns{max-width:520px;margin:80px auto;background:var(--ink1);border:1px 
   <footer>
     <div class="f-hazard"></div>
     <div class="f-row">
-      <span><b>2ND SHIFT READINESS BOARD</b> · FTU × SGT 1 · data snapshot Wed 02 Dec 2026 (end of day)</span>
+      <span><b>2ND SHIFT READINESS BOARD</b> · FTU × SGT 1 · data snapshot Thu 03 Dec 2026 (end of day)</span>
       <span>DRAG-FREE AUTO-FIT · CLICK ANY ROW FOR DETAIL · <b>SVG / CSV EXPORT RETURNS THE CURRENT VIEW</b></span>
     </div>
   </footer>
@@ -866,7 +866,7 @@ function renderRows(kind){
     '<span class="launch-line" aria-hidden="true"></span><span class="today-line" id="todayLine" aria-hidden="true"></span><span class="cur-line" id="curLine" aria-hidden="true"></span>';
   drawLinks();
   updateCompletionUI();
-  $('#showCount').textContent=`SHOWING ${state.visible.length} / 8 · SNAPSHOT WED 02 DEC 2026`;
+  $('#showCount').textContent=`SHOWING ${state.visible.length} / 8 · SNAPSHOT THU 03 DEC 2026`;
   if(kind==='flip'&&!RM){
     gBody.querySelectorAll('.g-row').forEach(r=>{
       const old=prevTops.get(r.dataset.id), now=r.offsetTop;
